@@ -2758,6 +2758,22 @@ class LegislativeProcessor:
         )
         texto = votacao_pattern.sub("", texto)
 
+        # 0) Substitutivo cujo próprio título informa a proposição.
+        substitutivo_completo_pattern = re.compile(
+            rf"^[ \t]*SUBSTITUTIVO\s+N[º°O]?\s*\d+\s+AO\s+"
+            rf"({tipo_prop_regex})\s+(?:N[º°O]?\s*)?"
+            rf"({numero_prop_regex})\s*/\s*(\d{{4}}|\d{{2}})[ \t]*$",
+            re.IGNORECASE | re.MULTILINE
+        )
+
+        for match in substitutivo_completo_pattern.finditer(self.text):
+            registrar_tipo(
+                sigla_por_tipo(match.group(1)),
+                match.group(2),
+                match.group(3),
+                "SUBSTITUTIVO"
+            )
+
         # 1) Emenda cujo próprio título informa a proposição.
         emenda_completa_pattern = re.compile(
             rf"^\s*EMENDA\s+N[º°O]?\s+\d+\s+AO\s+"
