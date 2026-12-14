@@ -2409,7 +2409,7 @@ class LegislativeProcessor:
             r"Passa-se\s+[àa]|"
             r"ATA\s+DA|"
             r"ORDENS\s+DO\s+DIA|"
-            r"EDITAIS?\s+DE\s+CONVOCAÇÃO|"
+            r"(?:EDITAL|EDITAIS)\s+DE\s+CONVOCAÇÃO|"
             r"TRAMITAÇÃO\s+DE\s+PROPOSIÇÕES|"
             r"COMUNICAÇÕES|"
             r"MANIFESTAÇÕES|"
@@ -2589,6 +2589,19 @@ class LegislativeProcessor:
 
         for idx_match, (start_idx, match, sigla_prefix) in enumerate(matches_genericos):
             numero_ano_atual = match.group(2).replace(".", "")
+
+            # Ignora referências a outros tipos de proposição
+            # cujo número aparece no início da linha seguinte.
+            contexto_anterior = self.text[max(0, start_idx - 160):start_idx]
+
+            if re.search(
+                r"\b(?:projetos?\s+de\s+lei(?:\s+complementar)?|"
+                r"projetos?\s+de\s+resolução|"
+                r"propostas?\s+de\s+emenda\s+à\s+constituição)\s*$",
+                contexto_anterior,
+                re.IGNORECASE,
+            ):
+                continue
 
             if eh_contexto_de_correspondencia(self.text, start_idx, numero_ano_atual):
                 continue
