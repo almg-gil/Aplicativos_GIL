@@ -31,7 +31,7 @@ import unicodedata
 # =========================
 # CONFIG GOOGLE SHEETS
 # =========================
-PLANILHA_URL = "https://docs.google.com/spreadsheets/d/1-am5qb_SV853v5omolRM46G8-IQH5ABJKXtoFh_WUvQ"
+PLANILHA_URL = "https://docs.google.com/spreadsheets/d/1m03dCD1CqM1P7-NxlXBhM4ZGXh63TTO5Gt1e9x2uRQM"
 ABA_MODELO = "MODELO"
 PASTA_DRIVE_DIARIO_ADMINISTRATIVO = "1HVaXREfbVOiv6muigAzfTtKpu6AuXbg0"
 
