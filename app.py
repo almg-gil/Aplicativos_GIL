@@ -119,9 +119,9 @@ COLUNAS_RESPONSAVEIS = (7, 8, 14, 15)  # G, H, N, O
 PADRAO_AFASTAMENTO = re.compile(r"^\s*(licen[cç]a|f[eé]rias)\s*[:\-]\s*(.+?)\s*$", re.IGNORECASE)
 
 GRUPOS_EQUIPE = {
-    "BIBLIOTECARIO": ["TIAGO", "PAULO", "CIRLENE", "SILVANA", "ROBSON", "MARCIA"],
+    "BIBLIOTECARIO": ["TIAGO", "PAULO", "CIRLENE", "SILVANA", "ROBSON", "MÁRCIA"],
     "BIBLIOTECARIO_TARDE": ["ROBSON", "SILVANA"],
-    "BIBLIOTECARIO_EXEC": ["TIAGO", "PAULO", "CIRLENE", "MARCIA"],
+    "BIBLIOTECARIO_EXEC": ["TIAGO", "PAULO", "CIRLENE", "MÁRCIA"],
     "ESTAGIARIO": ["ISABELA", "NÉLIA"],
     "TECNICO": ["ISADORA", "CLÉLIA"],
 }
@@ -129,15 +129,15 @@ GRUPOS_EQUIPE = {
 REGRAS_TAREFA = {
     "implantacao_normas_dne": {
         "grupos": ["ESTAGIARIO", "TECNICO"],
-        "excluir": ["CLÉLIA", "MARCIA"],
+        "excluir": ["CLÉLIA", "MÁRCIA"],
     },
     "implantacao_normas_nao_dne": {
         "grupos": ["ESTAGIARIO", "TECNICO", "BIBLIOTECARIO_EXEC"],
-        "excluir": ["PAULO", "CLÉLIA", "MARCIA"],
+        "excluir": ["PAULO", "CLÉLIA", "MÁRCIA"],
     },
     "revisao_normas": {
         "grupos": ["BIBLIOTECARIO"],
-        "excluir": ["CLÉLIA", "MARCIA"],
+        "excluir": ["CLÉLIA", "MÁRCIA"],
     },
 
     "execucao_proposicoes_nao_up": {
