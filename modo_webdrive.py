@@ -301,19 +301,20 @@ def extrair_data_real(data_jornal, data_trabalho=None):
     dfs = [pd.DataFrame() for _ in range(6)]
     # Igual ao aplicativo original: Diário do Executivo via Playwright e API.
     try:
-original.garantir_playwright_chromium()
+        original.garantir_playwright_chromium()
 
-if data_jornal >= DATA_TRANSICAO:
-    df, urls['executivo_html'] = coletar_executivo_html(data_jornal)
-else:
-    pdf = original.baixar_pdf_jornal_mg_por_link(urls['executivo_html'])
-    df = original.ExecutiveProcessor(pdf).process_pdf()
-        if df is None: df = pd.DataFrame()
-        if not df.empty:
-            df = df.copy()
-            df['Ano'] = df['Sanção'].fillna('').astype(str).str[-4:] if 'Sanção' in df.columns else ''
-        dfs[0] = df
-        resultados['Executivo'] = 'OK — %d registros' % len(df)
+       if data_jornal >= DATA_TRANSICAO:
+           df, urls['executivo_html'] = coletar_executivo_html(data_jornal)
+      else:
+           pdf = original.baixar_pdf_jornal_mg_por_link(urls['executivo_html'])
+           df = original.ExecutiveProcessor(pdf).process_pdf()
+        
+      if df is None: df = pd.DataFrame()
+      if not df.empty:
+          df = df.copy()
+          df['Ano'] = df['Sanção'].fillna('').astype(str).str[-4:] if 'Sanção' in df.columns else ''
+     dfs[0] = df
+     resultados['Executivo'] = 'OK — %d registros' % len(df)
     except Exception as e:
         erros['Executivo'] = '%s: %s' % (type(e).__name__, e)
     try:
