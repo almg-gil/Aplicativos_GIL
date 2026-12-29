@@ -35,6 +35,10 @@ CALENDARIO_AFASTAMENTOS = '(GIL) Afastamentos, Férias e Licenças'
 
 PASTA_DIARIO_ADMINISTRATIVO = 'GDI-GIL/Gerencial/diario_administrativo'
 
+from extracao_executivo_html import (
+    DATA_TRANSICAO,
+    coletar_executivo_html
+)
 
 def segredo(nome):
     valor = str(st.secrets.get(nome, '')).strip()
