@@ -4182,9 +4182,12 @@ def run_app():
             # ================= EXECUTIVO =================
             try:
                 garantir_playwright_chromium()
-                pdf_exec = baixar_pdf_jornal_mg_por_link(urls["executivo_html"])
-                exec_proc = ExecutiveProcessor(pdf_exec)
-                df_exec = exec_proc.process_pdf()
+                if data_obj >= DATA_TRANSICAO:
+                    df_exec, urls["executivo_html"] = coletar_executivo_html(data_obj)
+                else:
+                    pdf_exec = baixar_pdf_jornal_mg_por_link(urls["executivo_html"])
+                    exec_proc = ExecutiveProcessor(pdf_exec)
+                    df_exec = exec_proc.process_pdf()
 
                 if not df_exec.empty:
                     df_exec = df_exec.copy()
