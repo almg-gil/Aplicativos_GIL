@@ -171,7 +171,7 @@ def parse_html(conteudo, data_jornal):
                               "Alterações": alts[0] if alts else "",
                               "Observação": "*Retificação" if estrela else ""})
             for alt in alts[1:]:
-                registros.append(dict.fromkeys(COLUNAS, "") | {"Página": 1, "Coluna": 1, "Alterações": alt})
+                registros.append(dict.fromkeys(COLUNAS, "") | {"Alterações": alt})
     if not registros:
         raise ValueError("Nenhuma norma reconhecida. Não grave uma planilha vazia automaticamente.")
     return pd.DataFrame(registros, columns=COLUNAS)
