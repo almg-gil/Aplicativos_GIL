@@ -4199,7 +4199,7 @@ def run_app():
                 st.success(f"Executivo OK ({len(df_exec)} registros)")
             except Exception as e:
                 st.error(f"Erro Executivo: {e}")
-                st.stop()
+                df_exec = pd.DataFrame()
 
             # ================= LEGISLATIVO =================
             try:
