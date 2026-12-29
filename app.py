@@ -59,6 +59,10 @@ def garantir_playwright_chromium():
             check=True
         )
 
+from extracao_executivo_html import (
+    DATA_TRANSICAO,
+    coletar_executivo_html
+)
 
 # =========================
 # CONSTANTES E MAPEAMENTOS
